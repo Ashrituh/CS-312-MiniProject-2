@@ -1,0 +1,138 @@
+<%- include('header') %>
+
+<div class="row justify-content-center mb-5">
+    <div class="col-md-8">
+        <a href="/" class="btn btn-outline-primary mb-3">
+            <i class="fas fa-arrow-left"></i> Back to Generator
+        </a>
+
+        <div class="card shadow-lg joke-card">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0">
+                    <i class="fas fa-laugh-beam"></i> 
+                    <%= userName %>'s Personalized Joke
+                </h3>
+                <span class="badge bg-warning text-dark float-end">
+                    Category: <%= category %>
+                </span>
+            </div>
+            <div class="card-body">
+                <% if (joke.type === 'single') { %>
+                    <div class="joke-content text-center">
+                        <p class="lead joke-text">
+                            <%= joke.joke %>
+                        </p>
+                    </div>
+                <% } else if (joke.type === 'twopart') { %>
+                    <div class="joke-content">
+                        <div class="setup-section mb-4">
+                            <h5 class="text-muted">Setup:</h5>
+                            <p class="lead">
+                                <%= joke.setup %>
+                            </p>
+                        </div>
+                        <div class="delivery-section">
+                            <h5 class="text-muted">Punchline:</h5>
+                            <p class="lead text-success fw-bold">
+                                <%= joke.delivery %>
+                            </p>
+                        </div>
+                    </div>
+                <% } %>
+
+                <div class="joke-meta mt-4 pt-3 border-top">
+                    <div class="row">
+                        <div class="col-6">
+                            <small class="text-muted">
+                                <i class="fas fa-tag"></i> Type: <%= joke.type %>
+                            </small>
+                        </div>
+                        <div class="col-6 text-end">
+                            <small class="text-muted">
+                                <i class="fas fa-language"></i> Language: <%= joke.lang || 'en' %>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <% if (funFact) { %>
+            <div class="card mt-4 fun-fact-card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lightbulb"></i> Bonus Fun Fact!
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0">
+                        <%= funFact %>
+                    </p>
+                </div>
+            </div>
+        <% } %>
+
+        <div class="mt-4 text-center">
+            <form action="/get-joke" method="POST" class="d-inline">
+                <input type="hidden" name="userName" value="<%= userName %>">
+                <input type="hidden" name="category" value="<%= category %>">
+                <button type="submit" class="btn btn-success btn-lg me-2">
+                    <i class="fas fa-sync"></i> Get Another Joke
+                </button>
+            </form>
+
+            <a href="/" class="btn btn-primary btn-lg">
+                <i class="fas fa-edit"></i> Change Settings
+            </a>
+        </div>
+
+        <div class="share-section mt-5 text-center">
+            <h5>Share this joke!</h5>
+            <div class="share-buttons">
+                <button class="btn btn-outline-primary btn-sm" onclick="shareOnTwitter()">
+                    <i class="fab fa-twitter"></i> Twitter
+                </button>
+                <button class="btn btn-outline-primary btn-sm" onclick="shareOnFacebook()">
+                    <i class="fab fa-facebook"></i> Facebook
+                </button>
+                <button class="btn btn-outline-success btn-sm" onclick="shareOnWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </button>
+                <button class="btn btn-outline-secondary btn-sm" onclick="copyJoke()">
+                    <i class="fas fa-copy"></i> Copy
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const jokeText = `<%= joke.type === 'single' ? joke.joke : joke.setup + ' ' + joke.delivery %>`;
+
+    function shareOnTwitter() {
+        const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(jokeText + ' - via Explore Personalized Jokes')}`;
+        window.open(url, '_blank');
+    }
+
+    function shareOnFacebook() {
+        const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
+        window.open(url, '_blank');
+    }
+
+    function shareOnWhatsApp() {
+        const url = `https://wa.me/?text=${encodeURIComponent(jokeText + ' - via Explore Personalized Jokes')}`;
+        window.open(url, '_blank');
+    }
+
+    function copyJoke() {
+        navigator.clipboard.writeText(jokeText).then(() => {
+            alert('Joke copied to clipboard!');
+        });
+    }
+</script>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/script.js"></script>
+</body>
+</html>

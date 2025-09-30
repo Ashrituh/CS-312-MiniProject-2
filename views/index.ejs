@@ -1,0 +1,160 @@
+<%- include('header') %>
+
+<div class="row justify-content-center mb-5">
+    <div class="col-md-8">
+        <div class="hero-section text-center mb-5">
+            <h1 class="display-4 mb-3">
+                <i class="fas fa-laugh-squint text-warning"></i>
+                Welcome to Explore Personalized Jokes!
+            </h1>
+        </div>
+
+        <% if (error) { %>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-triangle"></i> <%= error %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">
+                    <i class="fas fa-user-edit"></i> Personalize Your Joke
+                </h3>
+            </div>
+            <div class="card-body">
+                <form action="/get-joke" method="POST" id="jokeForm">
+                    <div class="mb-4">
+                        <label for="userName" class="form-label">
+                            <i class="fas fa-user"></i> Your Name
+                        </label>
+                        <input 
+                            type="text" 
+                            class="form-control form-control-lg" 
+                            id="userName" 
+                            name="userName" 
+                            placeholder="Enter your name for a personalized joke"
+                            required
+                            maxlength="50">
+                        <small class="form-text text-muted">
+                            We'll use your name to personalize the joke!
+                        </small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="category" class="form-label">
+                            <i class="fas fa-list"></i> Joke Category
+                        </label>
+                        <select class="form-select form-select-lg" id="category" name="category">
+                            <option value="Any">Any Category</option>
+                            <option value="Programming">Programming</option>
+                            <option value="Misc">Miscellaneous</option>
+                            <option value="Dark">Dark Humor</option>
+                            <option value="Pun">Puns</option>
+                            <option value="Spooky">Spooky</option>
+                            <option value="Christmas">Christmas</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-theater-masks"></i> Joke Type
+                        </label>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="jokeType" id="anyType" value="Any" checked>
+                                <label class="form-check-label" for="anyType">
+                                    Any Type
+                                </label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="jokeType" id="single" value="single">
+                                <label class="form-check-label" for="single">
+                                    One-liner
+                                </label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="jokeType" id="twopart" value="twopart">
+                                <label class="form-check-label" for="twopart">
+                                    Two-part (Setup & Punchline)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-filter"></i> Content Filters (Blacklist)
+                        </label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="blacklistFlags" value="nsfw" id="nsfw">
+                                    <label class="form-check-label" for="nsfw">
+                                        No NSFW Content
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="blacklistFlags" value="religious" id="religious">
+                                    <label class="form-check-label" for="religious">
+                                        No Religious Jokes
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="blacklistFlags" value="political" id="political">
+                                    <label class="form-check-label" for="political">
+                                        No Political Jokes
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="blacklistFlags" value="racist" id="racist">
+                                    <label class="form-check-label" for="racist">
+                                        No Racist Jokes
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="blacklistFlags" value="sexist" id="sexist">
+                                    <label class="form-check-label" for="sexist">
+                                        No Sexist Jokes
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="blacklistFlags" value="explicit" id="explicit">
+                                    <label class="form-check-label" for="explicit">
+                                        No Explicit Content
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="safeMode" id="safeMode">
+                            <label class="form-check-label" for="safeMode">
+                                <i class="fas fa-shield-alt"></i> Enable Safe Mode
+                                <small class="text-muted d-block">
+                                    Filters out potentially offensive content
+                                </small>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-laugh"></i> Create Joke
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/script.js"></script>
+</body>
+</html>
